@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+
+    <!-- Base + Admin CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+    <aside class="admin-sidebar">
+        <h2>Admin Panel</h2>
+
+        <a href="/admin/dashboard" class="active">Dashboard</a>
+        <a href="/admin/manage-restaurants">Manage Restaurants</a>
+        <a href="/admin/manage-reviews">Manage Reviews</a>
+        <a href="/admin/analytics">Analytics</a>
+        <a href="/logout">Logout</a>
+    </aside>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+    <main class="admin-main">
+
+        <h1>Dashboard Overview</h1>
+
+        <!-- =====================
+             STATS CARDS
+        ====================== -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <h3>Total Restaurants</h3>
+                <p>{{ total_restaurants }}</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Total Reviews</h3>
+                <p>{{ total_reviews }}</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Total Users</h3>
+                <p>{{ total_users }}</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Average Rating</h3>
+                <p>{{ avg_rating }} ⭐</p>
+            </div>
+
+        </section>
+    </main>
+</div>
+</body>
+</html>

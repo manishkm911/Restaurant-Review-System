@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Analytics</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+        <h2>Admin Panel</h2>
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/manage-restaurants">Manage Restaurants</a>
+        <a href="/admin/manage-reviews">Manage Reviews</a>
+        <a href="/admin/analytics" class="active">Analytics</a>
+        <a href="/logout">Logout</a>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+        <h1>Analytics</h1>
+        <p style="color:#6b7280;">Overview of platform activity and engagement.</p>
+
+        <section class="analytics-grid">
+
+            <!-- CHART -->
+            <div class="analytics-box">
+                <h4>Weekly Reviews Activity</h4>
+                <canvas id="analyticsChart" width="650" height="180"></canvas>
+                <span id="totalRestaurants"></span>
+                <span id="totalReviews"></span>
+                <span id="activeUsers"></span>
+                <span id="avgRating"></span>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+            </div>
+
+           <div class="analytics-box quick-box">
+    <h4>Quick Stats</h4>
+
+    <div class="stat-row">
+        ⭐ Total Restaurants:
+        <span id="qs_total_restaurants">0</span>
+    </div>
+
+    <div class="stat-row">
+        📝 Total Reviews:
+        <span id="qs_total_reviews">0</span>
+    </div>
+
+    <div class="stat-row">
+        👤 Active Users:
+        <span id="qs_active_users">0</span>
+    </div>
+
+    <div class="stat-row">
+        📊 Avg Rating:
+        <span id="qs_avg_rating">0</span>
+    </div>
+</div>
+
+        </section>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+</body>
+</html>

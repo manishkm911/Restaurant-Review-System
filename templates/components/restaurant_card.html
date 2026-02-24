@@ -1,0 +1,74 @@
+<div class="restaurant-card"
+     data-restaurant-id="{{ restaurant.id }}">
+
+    <!-- HEADER -->
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>{{ restaurant.name }}</h3>
+        <span class="avg-rating">
+            {{ restaurant.avg_rating }}
+        </span>
+    </div>
+
+    <div class="category">
+        {{ restaurant.category }}
+    </div>
+
+    <div class="description">
+        {{ restaurant.description }}
+    </div>
+
+    <!-- IMAGE GALLERY (5 IMAGES) -->
+   
+    <div class="restaurant-images">
+    {% if restaurant.image %}
+        <img 
+  src="{{ url_for('static', filename='uploads/restaurants/' + restaurant.image) }}"
+  class="restaurant-img"
+  onclick="openImage(this.src)">
+    {% else %}
+        <img 
+            src="{{ url_for('static', filename='images/no-image.png') }}" 
+            class="restaurant-img"
+        >
+    {% endif %}
+</div>
+
+    <!-- ADDRESS (GOOGLE MAPS) -->
+   <a href="https://www.google.com/maps/search/?api=1&query={{ restaurant.address | urlencode }}"
+  target="_blank"
+  class="restaurant-address">
+  {{ restaurant.address }}
+</a>
+
+    <!-- RATING SECTION -->
+    <div class="rating-section">
+
+        <div class="stars">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+        </div>
+
+        <div class="rating-text">
+            Rate this restaurant
+        </div>
+    </div>
+
+    <!--REVIEW INPUT-->
+    <textarea class="review-comment"
+              placeholder="Write your review (optional)"
+              rows="2"></textarea>
+
+    <button class="review-submit-btn">
+        Submit Review
+    </button>
+
+    <!--FAVOURITE BUTTON -->
+    <button class="favourite-btn"
+            data-restaurant-id="{{ restaurant.id }}">
+        ☆ Add to favourites
+    </button>
+
+</div>

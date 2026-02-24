@@ -1,0 +1,213 @@
+/* ================================
+   GLOBAL RESET & NORMALIZATION
+================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ================================
+   BODY & TYPOGRAPHY
+================================ */
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    background: #f4f6f9;
+    color: #1f2937;
+    overflow-x: hidden;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 8px;
+    color: #374151;
+}
+
+/* ================================
+   LINKS
+================================ */
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ================================
+   INPUTS & FORMS
+================================ */
+
+input,
+textarea,
+select {
+    font-family: inherit;
+    font-size: 14px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+}
+
+/* ================================
+   IMAGES
+================================ */
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ================================
+   CONTAINERS
+================================ */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ================================
+   NAVBAR BASE (USED BY USER & ADMIN)
+================================ */
+
+/* ================================
+   NAVBAR IMPROVEMENTS
+================================ */
+
+.navbar {
+    height: 80px;
+    padding: 0 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0f172a;
+}
+
+.navbar a {
+    font-size: 17px;
+    font-weight: 600;
+    color: #f9fafb;
+    margin: 0 14px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    padding:8px 12px;
+}
+
+.navbar a:hover {
+    color: #60a5fa;
+}
+
+/* Title / Logo */
+.navbar .logo {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+
+/* ================================
+   UTILITIES
+================================ */
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-20 { margin-bottom: 20px; }
+
+.hidden {
+    display: none !important;
+}
+
+/* ================================
+   SCROLLBAR (DESKTOP)
+================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e5e7eb;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #9ca3af;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #6b7280;
+}
+
+/* ================================
+   RESPONSIVE SAFETY
+================================ */
+
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+
+    .container {
+        padding: 0 14px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+/* Username text color */
+.navbar .user-info span {
+    color: #ffffff !important;
+    font-weight: 600;
+}

@@ -1,0 +1,190 @@
+/* ================================
+   USER DASHBOARD BASE
+================================ */
+
+.dashboard-container {
+    padding: 30px 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Page title */
+.dashboard-title {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #111827;
+}
+
+/* ================================
+   DASHBOARD STATS CARDS
+================================ */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(4, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 22px 20px;
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+}
+
+.stat-card h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #1f2937;
+}
+
+.stat-card p {
+    margin-top: 8px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+/* ================================
+   SECTION HEADERS
+================================ */
+
+.section-header {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #111827;
+}
+
+/* ================================
+   RATINGS / FAVOURITES LIST
+================================ */
+
+.dashboard-list {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.dashboard-item {
+    padding: 16px 18px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboard-item:last-child {
+    border-bottom: none;
+}
+
+.dashboard-item h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.dashboard-item span {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* ================================
+   RATING STARS DISPLAY
+================================ */
+
+.rating-stars {
+    font-size: 18px;
+    color: #f59e0b;
+}
+
+/* ================================
+   ACTION BUTTONS
+================================ */
+
+.dashboard-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.dashboard-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* ================================
+   EMPTY STATE
+================================ */
+
+.empty-state {
+    padding: 30px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 15px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 20px 16px;
+    }
+
+    .dashboard-title {
+        font-size: 22px;
+    }
+
+    .stat-card p {
+        font-size: 24px;
+    }
+
+    .dashboard-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
+
+
+/* ================= RECENT ACTIVITY ================= */
+
+.recent-activity {
+    margin-top: 30px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+}
+
+.activity-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.empty-text {
+    color: #888;
+    font-size: 14px;
+}

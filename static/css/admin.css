@@ -1,0 +1,266 @@
+/* ================================
+   ADMIN BASE STYLES
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f0f2f5;
+    color: #222;
+}
+
+/* ================================
+   ADMIN LAYOUT
+================================ */
+
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    width: 240px;
+    background: #111827;
+    color: #ffffff;
+    padding: 20px;
+}
+
+.admin-sidebar h2 {
+    margin: 0 0 20px;
+    font-size: 20px;
+    text-align: center;
+}
+
+.admin-sidebar a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    color: #d1d5db;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-sidebar a:hover,
+.admin-sidebar a.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* ================================
+   MAIN CONTENT
+================================ */
+
+.admin-main {
+    flex: 1;
+    padding: 30px;
+}
+
+/* Page title */
+.admin-main h1 {
+    margin-top: 0;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+/* ================================
+   ADMIN CARDS
+================================ */
+
+.admin-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.admin-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.admin-card h3 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.admin-card p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* ================================
+   TABLES (MANAGE PAGES)
+================================ */
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.admin-table th {
+    background: #f9fafb;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.admin-table tr:hover {
+    background: #f1f5f9;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+.admin-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.admin-btn.primary {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.admin-btn.danger {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.admin-btn.secondary {
+    background: #6b7280;
+    color: #ffffff;
+}
+
+.admin-btn:hover {
+    opacity: 0.9;
+}
+
+/* ================================
+   FORMS
+================================ */
+
+.admin-form {
+    max-width: 500px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.admin-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.admin-form input,
+.admin-form textarea,
+.admin-form select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+}
+
+.admin-form textarea {
+    resize: vertical;
+}
+
+/* ================================
+   ANALYTICS
+================================ */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.analytics-box {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.analytics-box h4 {
+    margin-top: 0;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+    .admin-container {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+    }
+
+    .admin-sidebar a {
+        white-space: nowrap;
+    }
+}
+
+.analytics-box {
+    background: #f9fafb;
+    padding: 16px;
+    min-height: 260px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.quick-box {
+    max-width: 350px;
+    font-size: 15px;
+}
+
+.stat-row {
+    margin: 8px 0;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+}
+
+canvas {
+    max-height: 260px;
+}
+

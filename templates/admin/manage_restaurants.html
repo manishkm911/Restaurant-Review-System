@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Restaurants</title>
+
+    <!-- Base + Admin CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <!--SIDEBAR-->
+    <aside class="admin-sidebar">
+        <h2>Admin Panel</h2>
+
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/manage-restaurants" class="active">Manage Restaurants</a>
+        <a href="/admin/manage-reviews">Manage Reviews</a>
+        <a href="/admin/analytics">Analytics</a>
+        <a href="/logout">Logout</a>
+    </aside>
+
+    <!--  MAIN CONTENT -->
+    <main class="admin-main">
+
+        <h1>Manage Restaurants</h1>
+
+        <!-- ADD RESTAURANT FORM-->
+        <section style="margin-bottom:40px;">
+            <h2>Add New Restaurant</h2>
+
+            <form method="POST" action="/admin/add-restaurant" class="admin-form">
+
+    <label>Restaurant Name</label>
+    <input type="text" name="name" required>
+
+    <label>Category</label>
+    <input type="text" name="category" required>
+
+    <label>Description</label>
+    <textarea name="description"></textarea>
+
+    <label>Address</label>
+    <input type="text" name="address" required>
+
+    <button type="submit">Add Restaurant</button>
+</form>
+        </section>
+
+        <!-- RESTAURANTS TABLE -->
+        <section>
+            <h2>Existing Restaurants</h2>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Address</th>
+                        <th>Avg Rating</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+{% for r in restaurants %}
+<tr>
+    <td>{{ r.id }}</td>
+    <td>{{ r.name }}</td>
+    <td>{{ r.category }}</td>
+    <td style="max-width:250px; word-wrap:break-word;">
+    {{ r.address }}</td>
+    <td>{{ "%.1f"|format(r.avg_rating or 0) }} ⭐</td>
+
+    <td>
+        <button class="edit-btn"
+            onclick="window.location.href='/admin/edit-restaurant/{{ r.id }}'">
+            Edit
+        </button>
+
+        <button class="delete-btn"
+            onclick="deleteRestaurant('{{ r.id }}')">
+            Delete
+        </button>
+    </td>
+</tr>
+{% endfor %}
+</tbody>
+            </table>
+        </section>
+
+    </main>
+
+</div>
+<script>
+function editRestaurant(id) {
+    // Redirect to edit page or open edit modal
+    window.location.href = "/admin/edit-restaurant/" + id;
+}
+
+function deleteRestaurant(id) {
+    if (!confirm("Delete this restaurant?")) return;
+
+    fetch("/admin/delete-restaurant", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ restaurant_id: id })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === "success") {
+            location.reload();
+        } else {
+            alert("Delete failed");
+        }
+    });
+}
+</script>
+<script src="{{ url_for('static', filename='js/admin_restaurants.js') }}"></script>
+</body>
+</html>

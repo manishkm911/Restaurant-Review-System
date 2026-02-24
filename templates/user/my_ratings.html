@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Ratings | Restaurant Reviews</title>
+
+    <!-- Base + Page CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reviews.css') }}">
+</head>
+<body>
+
+{% include "components/navbar.html" %}
+
+<div class="reviews-page">
+
+    <h2 class="my-ratings-header">My Ratings & Reviews</h2>
+
+    <div class="reviews-container">
+        {% if reviews %}
+            {% for review in reviews %}
+                {% include "components/review_card.html" %}
+            {% endfor %}
+        {% else %}
+            <div class="review-empty">
+                You haven't posted any reviews yet.
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+
+<script>
+function deleteReview(reviewId) {
+    if (!confirm("Delete this review?")) return;
+
+    fetch("/api/review/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ review_id: reviewId })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === "success") {
+            location.reload();
+        } else {
+            alert("Failed to delete review");
+        }
+    });
+}
+</script>
+
+</body>
+</html>

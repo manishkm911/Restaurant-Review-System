@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Restaurant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_edit.css') }}">
+</head>
+<body>
+
+<div class="admin-container">
+    <h2>Edit Restaurant</h2>
+
+    <form method="POST" action="/admin/update-restaurant" enctype="multipart/form-data">
+
+    <input type="hidden" name="id" value="{{ restaurant.id }}">
+
+    <label>Name</label>
+    <input type="text" name="name" value="{{ restaurant.name }}" required>
+
+    <label>Category</label>
+    <input type="text" name="category" value="{{ restaurant.category }}" required>
+
+    <label>Address</label>
+    <input type="text" name="address" value="{{ restaurant.address }}" required>
+
+    <label>Update Image (optional)</label>
+<input type="file" name="image">
+
+{% if restaurant.image %}
+<p>Current Image:</p>
+<img src="/static/uploads/restaurants/{{ restaurant.image }}"
+     width="120"
+     style="border-radius:8px;margin-bottom:10px;">
+{% endif %}
+ <br><br>
+    <button type="submit">Update Restaurant</button>
+</form>
+</div>
+
+</body>
+</html>

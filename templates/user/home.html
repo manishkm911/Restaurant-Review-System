@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home | Restaurant Reviews</title>
+
+    <!-- Base + Home CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+
+<!-- =========================
+     NAVBAR
+========================== -->
+{% include "components/navbar.html" %}
+
+<!-- =========================
+     HOME CONTAINER
+========================== -->
+<div class="home-container">
+
+    <!-- =====================
+         SEARCH BAR
+    ====================== -->
+    <div class="search-bar">
+        <input id="search"
+               type="text"
+               placeholder="Search restaurants by name, category, or location">
+    </div>
+
+    <!-- =====================
+         RESTAURANT GRID
+    ====================== -->
+    <div class="restaurant-grid">
+
+        {% if restaurants %}
+            {% for restaurant in restaurants %}
+                {% include "components/restaurant_card.html" %}
+            {% endfor %}
+        {% else %}
+            <p style="color:#6b7280;">No restaurants available.</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+<!-- =========================
+     SCRIPTS
+========================== -->
+<script src="{{ url_for('static', filename='js/search.js') }}"></script>
+<script src="{{ url_for('static', filename='js/reviews.js') }}"></script>
+<script src="{{ url_for('static', filename='js/favourites.js') }}"></script>
+<script src="{{ url_for('static', filename='js/recommendations.js') }}"></script>
+
+<!-- Image Popup -->
+<div id="imageModal" class="image-modal" onclick="closeImage()">
+    <img id="modalImg">
+</div>
+
+</body>
+</html>

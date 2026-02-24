@@ -1,0 +1,59 @@
+<div class="review-card">
+
+    <h3>{{ review.restaurant_name }}</h3>
+    <p class="review-date">{{ review.created_at }}</p>
+
+    <div class="review-stars">
+        {% for i in range(review.rating) %}
+            <span>★</span>
+        {% endfor %}
+        {% for i in range(5 - review.rating) %}
+            <span style="color:#ccc;">★</span>
+        {% endfor %}
+    </div>
+
+    <p class="review-text">{{ review.comment }}</p>
+
+    <button class="delete-btn"
+            onclick="deleteReview('{{ review.id }}')">
+        🗑 Delete Review
+    </button>
+
+</div>
+
+
+    <!-- =========================
+         REVIEW IMAGES
+    ========================== -->
+    {% if review.images %}
+    <div class="review-images">
+        {% for img in review.images %}
+            <img src="{{ url_for('static', filename=img) }}"
+                 alt="Review image">
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- =========================
+         REVIEW ACTIONS
+         (Shown conditionally)
+    ========================== -->
+    {% if show_actions %}
+    <div class="review-actions">
+
+        {% if can_delete %}
+        <button class="review-btn danger">
+            Delete
+        </button>
+        {% endif %}
+
+        {% if can_approve %}
+        <button class="review-btn">
+            Approve
+        </button>
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+</div>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <!-- Base + Auth CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+
+<div class="glass-box">
+
+    <h2>Login</h2>
+
+    {% if error %}
+        <p class="auth-error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" novalidate>
+
+        <input type="email"
+               name="email"
+               placeholder="Email address"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Password"
+               required>
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <div class="auth-footer">
+        <p>
+            <a href="/forgot-password">Forgot password?</a>
+        </p>
+        <p>
+            Don’t have an account?
+            <a href="/register">Register</a>
+        </p>
+    </div>
+
+</div>
+
+<!-- Auth JS -->
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+
+</body>
+</html>

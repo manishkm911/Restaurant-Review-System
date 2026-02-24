@@ -1,0 +1,153 @@
+/* ================================
+   AUTH PAGES – LOGIN / REGISTER
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Full-page background */
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: url("/static/images/login_bg.jpg") no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Dark overlay for readability */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: -1;
+}
+
+/* ================================
+   GLASS CONTAINER
+================================ */
+
+.glass-box {
+    width: 360px;
+    padding: 28px 26px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 14px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    color: #ffffff;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Title */
+.glass-box h2 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+/* Error text */
+.glass-box p {
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ================================
+   FORM ELEMENTS
+================================ */
+
+.glass-box form {
+    width: 100%;
+}
+
+.glass-box input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #000;
+}
+
+.glass-box input::placeholder {
+    color: #555;
+}
+
+/* Button */
+.glass-box button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.glass-box button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.5);
+}
+
+/* ================================
+   LINKS
+================================ */
+
+.glass-box a {
+    color: #93c5fd;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.glass-box a:hover {
+    text-decoration: underline;
+}
+
+/* ================================
+   FOOTER TEXT
+================================ */
+
+.auth-footer {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* ================================
+   ANIMATIONS
+================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 420px) {
+    .glass-box {
+        width: 92%;
+        padding: 24px 20px;
+    }
+}

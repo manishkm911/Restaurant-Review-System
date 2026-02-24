@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Favourites | Restaurant Reviews</title>
+
+    <!-- Base + Page CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<!-- =========================
+     NAVBAR
+========================== -->
+{% include "components/navbar.html" %}
+
+<!-- =========================
+     FAVOURITES CONTAINER
+========================== -->
+<div class="dashboard-container">
+
+    <h1 class="dashboard-title">
+        My Favourite Restaurants
+    </h1>
+
+    {% if restaurants %}
+        <div class="restaurant-grid">
+            {% for restaurant in restaurants %}
+                {% include "components/restaurant_card.html" %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            You haven’t added any restaurants to your favourites yet.
+        </div>
+    {% endif %}
+
+</div>
+
+<!-- =========================
+     SCRIPTS
+========================== -->
+<script src="{{ url_for('static', filename='js/favourites.js') }}"></script>
+<script src="{{ url_for('static', filename='js/recommendations.js') }}"></script>
+
+</body>
+</html>
